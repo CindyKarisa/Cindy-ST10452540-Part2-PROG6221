@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37111.16 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CyberSecurityChatBot", "CyberSecurityChatBot\CyberSecurityChatBot.csproj", "{73057818-B080-419D-BFB5-42A52A800747}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{73057818-B080-419D-BFB5-42A52A800747}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{73057818-B080-419D-BFB5-42A52A800747}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{73057818-B080-419D-BFB5-42A52A800747}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{73057818-B080-419D-BFB5-42A52A800747}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FD4DAC98-2407-457C-928D-26D1307E20BC}
+	EndGlobalSection
+EndGlobal
