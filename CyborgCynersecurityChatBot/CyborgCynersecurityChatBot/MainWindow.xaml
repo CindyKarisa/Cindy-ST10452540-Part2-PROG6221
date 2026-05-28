@@ -1,0 +1,398 @@
+﻿<Window x:Class="CyborgChatbot.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cyborg - Cybersecurity Awareness Bot" 
+        Height="750" Width="1000"
+        MinHeight="600" MinWidth="800"
+        WindowStartupLocation="CenterScreen"
+        Background="Black">
+
+    <Window.Resources>
+
+        <!-- Colour palette -->
+        <SolidColorBrush x:Key="BgDark"        Color="Black"/>
+        <SolidColorBrush x:Key="BgPanel"       Color="MidnightBlue"/>
+        <SolidColorBrush x:Key="BgInput"       Color="DarkSlateBlue"/>
+        <SolidColorBrush x:Key="AccentCyan"    Color="Cyan"/>
+        <SolidColorBrush x:Key="AccentMagenta" Color="DeepPink"/>
+        <SolidColorBrush x:Key="AccentGreen"   Color="SpringGreen"/>
+        <SolidColorBrush x:Key="TextPrimary"   Color="LavenderBlush"/>
+        <SolidColorBrush x:Key="TextMuted"     Color="SlateGray"/>
+        <SolidColorBrush x:Key="BotBubble"     Color="Navy"/>
+        <SolidColorBrush x:Key="UserBubble"    Color="Indigo"/>
+
+        <!-- Scrollbar style -->
+        <Style x:Key="SlimScrollBar" TargetType="ScrollBar">
+            <Setter Property="Width" Value="6"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid>
+                            <Track Name="PART_Track" IsDirectionReversed="True">
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border Background="Cyan" CornerRadius="3" Opacity="0.5"/>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ScrollViewer style -->
+        <Style x:Key="ChatScrollViewer" TargetType="ScrollViewer">
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+        </Style>
+
+        <!-- Send button style -->
+        <Style x:Key="SendButton" TargetType="Button">
+            <Setter Property="Background" Value="Cyan"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="18,10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="DeepPink"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="SpringGreen"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Input TextBox style -->
+        <Style x:Key="ChatInput" TargetType="TextBox">
+            <Setter Property="Background" Value="DarkSlateBlue"/>
+            <Setter Property="Foreground" Value="LavenderBlush"/>
+            <Setter Property="CaretBrush" Value="Cyan"/>
+            <Setter Property="BorderBrush" Value="SteelBlue"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="14,12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="2"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="Cyan"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Name entry button -->
+        <Style x:Key="NameButton" TargetType="Button" BasedOn="{StaticResource SendButton}">
+            <Setter Property="Background" Value="SpringGreen"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Border Grid.Row="0" Background="MidnightBlue" Padding="20,14">
+            <Border.Effect>
+                <DropShadowEffect Color="Cyan" BlurRadius="20" ShadowDepth="0" Opacity="0.3"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Logo -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="CYBORG"
+                                       FontSize="22" FontWeight="Black"
+                                       Foreground="Cyan"
+                                       FontFamily="Consolas"/>
+                            <TextBlock Text=" 2.0"
+                                       FontSize="22" FontWeight="Black"
+                                       FontStyle="Italic"
+                                       Foreground="DeepPink"
+                                       FontFamily="Consolas"/>
+                        </StackPanel>
+                        <TextBlock Text="Cybersecurity Awareness Bot"
+                                   FontSize="10"
+                                   Foreground="SlateGray"
+                                   FontFamily="Consolas"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Centre banner -->
+                <TextBlock Grid.Column="1"
+                           Text="[ Stay Vigilant  •  Stay Secure ]"
+                           FontFamily="Consolas"
+                           FontSize="11"
+                           Foreground="DarkSlateBlue"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+
+                <!-- Status indicator -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="8" Height="8" Fill="SpringGreen" Margin="0,0,6,0">
+                        <Ellipse.Triggers>
+                            <EventTrigger RoutedEvent="Loaded">
+                                <BeginStoryboard>
+                                    <Storyboard RepeatBehavior="Forever">
+                                        <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                         From="1" To="0.2" Duration="0:0:1"
+                                                         AutoReverse="True"/>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </Ellipse.Triggers>
+                    </Ellipse>
+                    <TextBlock Text="ONLINE" FontSize="10" Foreground="SpringGreen"
+                               FontFamily="Consolas" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- MAIN CONTENT -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Sidebar -->
+            <Border Grid.Column="0" Background="MidnightBlue" BorderBrush="SteelBlue" BorderThickness="0,0,1,0">
+                <StackPanel Margin="12">
+                    <TextBlock Text="QUICK TOPICS"
+                               FontFamily="Consolas" FontSize="10"
+                               Foreground="SlateGray" Margin="0,8,0,10"/>
+
+                    <!-- Topic buttons generated in code-behind via ItemsControl -->
+                    <ItemsControl x:Name="TopicButtons">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Content="{Binding}"
+                                        Click="TopicButton_Click"
+                                        Margin="0,3"
+                                        Padding="10,7"
+                                        Background="DarkSlateBlue"
+                                        Foreground="Cyan"
+                                        FontFamily="Consolas"
+                                        FontSize="11"
+                                        BorderBrush="SteelBlue"
+                                        BorderThickness="1"
+                                        Cursor="Hand"
+                                        HorizontalContentAlignment="Left">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="b"
+                                                    Background="{TemplateBinding Background}"
+                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                    CornerRadius="5" Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="b" Property="Background" Value="DarkBlue"/>
+                                                    <Setter TargetName="b" Property="BorderBrush" Value="Cyan"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Separator Background="SteelBlue" Margin="0,16"/>
+
+                    <!-- Memory panel -->
+                    <TextBlock Text="MEMORY"
+                               FontFamily="Consolas" FontSize="10"
+                               Foreground="SlateGray" Margin="0,0,0,8"/>
+                    <Border Background="DarkSlateBlue" CornerRadius="5" Padding="10" BorderBrush="SteelBlue" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock x:Name="MemoryNameLabel"
+                                       Text="Name: —"
+                                       FontFamily="Consolas" FontSize="10"
+                                       Foreground="SpringGreen" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="MemoryTopicLabel"
+                                       Text="Interest: —"
+                                       FontFamily="Consolas" FontSize="10"
+                                       Foreground="SpringGreen" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            <TextBlock x:Name="MemoryMoodLabel"
+                                       Text="Mood: —"
+                                       FontFamily="Consolas" FontSize="10"
+                                       Foreground="DeepPink" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Separator Background="SteelBlue" Margin="0,16"/>
+
+                    <!-- Clear chat button -->
+                    <Button Content="[ Clear Chat ]"
+                            Click="ClearChat_Click"
+                            Padding="10,7"
+                            Background="Transparent"
+                            Foreground="SlateGray"
+                            FontFamily="Consolas"
+                            FontSize="11"
+                            BorderBrush="SteelBlue"
+                            BorderThickness="1"
+                            Cursor="Hand">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="b"
+                                        Background="{TemplateBinding Background}"
+                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        CornerRadius="5" Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="b" Property="Background" Value="DarkRed"/>
+                                        <Setter TargetName="b" Property="BorderBrush" Value="Red"/>
+                                        <Setter Property="Foreground" Value="Red"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <!-- Chat Area -->
+            <Grid Grid.Column="1">
+                <!-- Name entry overlay -->
+                <Border x:Name="NameOverlay"
+                        Background="#CC000000"
+                        Panel.ZIndex="10"
+                        VerticalAlignment="Stretch">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="380">
+                        <TextBlock Text="&#x2554;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2557;"
+                                   FontFamily="Consolas" FontSize="12" Foreground="Cyan"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="&#x2551;  CYBERSECURITY AWARENESS BOT  &#x2551;"
+                                   FontFamily="Consolas" FontSize="12" Foreground="Cyan"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="&#x255A;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x255D;"
+                                   FontFamily="Consolas" FontSize="12" Foreground="Cyan"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock FontFamily="Consolas" FontSize="9" Foreground="DarkSlateBlue"
+                                   HorizontalAlignment="Center"
+                                   Text="&#x0A;&#x0A;  &#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2557;&#x2588;&#x2588;&#x2557;   &#x2588;&#x2588;&#x2557;&#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2557;  &#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2557; &#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2557;  &#x0A;  &#x2588;&#x2588;&#x2554;&#x2550;&#x2550;&#x2550;&#x2550;&#x255D;&#x255A;&#x2588;&#x2588;&#x2557; &#x2588;&#x2588;&#x2554;&#x255D;&#x2588;&#x2588;&#x2554;&#x2550;&#x2550;&#x2588;&#x2588;&#x2557;&#x2588;&#x2588;&#x2554;&#x2550;&#x2550;&#x2550;&#x2588;&#x2588;&#x2557;&#x2588;&#x2588;&#x2554;&#x2550;&#x2550;&#x2588;&#x2588;&#x2557; &#x0A;  &#x2588;&#x2588;&#x2551;      &#x255A;&#x2588;&#x2588;&#x2588;&#x2588;&#x2554;&#x255D; &#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2554;&#x255D;&#x2588;&#x2588;&#x2551;   &#x2588;&#x2588;&#x2551;&#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2554;&#x255D; &#x0A;  &#x2588;&#x2588;&#x2551;       &#x255A;&#x2588;&#x2588;&#x2554;&#x255D;  &#x2588;&#x2588;&#x2554;&#x2550;&#x2550;&#x2588;&#x2588;&#x2557;&#x2588;&#x2588;&#x2551;   &#x2588;&#x2588;&#x2551;&#x2588;&#x2588;&#x2554;&#x2550;&#x2550;&#x2588;&#x2588;&#x2557; &#x0A;  &#x255A;&#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2557;   &#x2588;&#x2588;&#x2551;   &#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2554;&#x255D;&#x255A;&#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2588;&#x2554;&#x255D;&#x2588;&#x2588;&#x2551;  &#x2588;&#x2588;&#x2551; &#x0A;   &#x255A;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x255D;   &#x255A;&#x2550;&#x255D;   &#x255A;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x255D;  &#x255A;&#x2550;&#x2550;&#x2550;&#x2550;&#x2550;&#x255D; &#x255A;&#x2550;&#x255D;  &#x255A;&#x2550;&#x255D;"/>
+                        <TextBlock Text="Hello! I am Cyborg, your cybersecurity assistant. What is your name?"
+                                   FontFamily="Consolas" FontSize="13" Foreground="LavenderBlush"
+                                   HorizontalAlignment="Center" TextAlignment="Center" Margin="0,20,0,16"
+                                   TextWrapping="Wrap"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="NameInputBox"
+                                     Grid.Column="0"
+                                     Style="{StaticResource ChatInput}"
+                                     FontFamily="Consolas"
+                                     KeyDown="NameInputBox_KeyDown"
+                                     Margin="0,0,8,0"/>
+                            <Button Grid.Column="1"
+                                    Content="Enter"
+                                    Style="{StaticResource NameButton}"
+                                    Click="NameSubmit_Click"
+                                    FontFamily="Consolas"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Chat messages scroll area -->
+                <ScrollViewer x:Name="ChatScrollViewer"
+                              Style="{StaticResource ChatScrollViewer}"
+                              Padding="16,16,6,16">
+                    <StackPanel x:Name="ChatPanel" />
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+
+        <!-- INPUT BAR -->
+        <Border Grid.Row="2" Background="MidnightBlue" Padding="16,12" BorderBrush="SteelBlue" BorderThickness="0,1,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="UserInputBox"
+                         Grid.Column="0"
+                         Style="{StaticResource ChatInput}"
+                         FontFamily="Consolas"
+                         KeyDown="UserInput_KeyDown"
+                         Margin="0,0,10,0"
+                         IsEnabled="False"/>
+                <Button Grid.Column="1"
+                        Content="SEND"
+                        Style="{StaticResource SendButton}"
+                        FontFamily="Consolas"
+                        Click="SendButton_Click"
+                        x:Name="SendBtn"
+                        IsEnabled="False"/>
+            </Grid>
+        </Border>
+
+        <!-- STATUS BAR -->
+        <Border Grid.Row="3" Background="Black" Padding="16,5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="StatusLabel"
+                           Grid.Column="0"
+                           Text="Awaiting user..."
+                           FontFamily="Consolas" FontSize="10"
+                           Foreground="SlateGray"/>
+                <TextBlock Grid.Column="1"
+                           Text="v2.0 | Powered by Cyborg"
+                           FontFamily="Consolas" FontSize="10"
+                           Foreground="DarkSlateBlue"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
